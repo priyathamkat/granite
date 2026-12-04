@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: The user's writing rules for any prose written for them to read, including reports, research summaries, competitor analyses, explanations of code changes or bugs, docs, emails, messages, PR descriptions, and the final write-up after multi-step work. Use this whenever you are about to write more than a few sentences for the user, and especially after web research, file reading or coding, where you have built up context the user does not have. Covers writing for a reader who wasn't there, AI-slop words and sentence patterns to avoid, and no em dashes.
+description: The user's writing rules for any prose written for them to read, including reports, research summaries, competitor analyses, explanations of code changes or bugs, docs, emails, messages, PR descriptions, and the final write-up after multi-step work. Use this whenever you are about to write more than a few sentences for the user, and especially after web research, file reading or coding, where you have built up context the user does not have. Covers writing for a reader who wasn't there, saying what findings mean for the reader's goal, AI-slop words and sentence patterns to avoid, and no em dashes.
 ---
 
 # Writing style
@@ -24,7 +24,7 @@ Think about what you picked up during this task that the user doesn't know: comp
 Explain things the way a colleague who knows the reader would, where it helps and in whatever form reads most naturally.
 
 - **Sometimes it fits in the sentence.** The explanation can go where the name first comes up: "Lumora mostly sells call recording to support centers and only started selling to sales teams last year."
-- **Sometimes it comes first.** Some ideas need to be set up before the point that depends on them makes sense. If the main comparison turns on whether customers can use their own AI model, first say why customers want that, then compare the products on it.
+- **Sometimes it comes first.** Some ideas need to be set up before the point that depends on them makes sense. If the main comparison turns on an unusual pricing scheme you found, explain how that scheme works before comparing the products on it.
 - **Sometimes you don't need the name at all.** If the reader only needs to know what a feature does, describe what it does and leave out the product's name for it. Keep a name when the reader will need it later, for example to look it up or bring it up with someone.
 - **Explain only as much as the point needs.** Something central to the argument may need a few sentences. Something mentioned in passing needs a few words, or nothing.
 
@@ -38,9 +38,13 @@ Some cases that come up often:
 - **Claims from research:** say where they came from when it affects how much to trust them (their pricing page, a single Reddit post, a press release).
 - **Unpack compressed phrases.** Phrases like "the auth race plus stale-cache issue" or "BYO-model on Growth+" pack several unexplained references into a few words. Write them out as full sentences.
 
-### Don't overcorrect
+### Calibrate to the reader's world
 
-The gap is about what *you* learned during this task, not about general knowledge. The user is technical, so don't explain what an API or a CRM is, or things about their own project that they obviously know. Explain the things you found, built or named.
+The gap is about what *you* learned during this task, not about the reader's own field. Work out what the reader does from the request and from what you know about them. Assume they know anything someone in that role deals with every day. Someone building a sales tool knows what HIPAA is, why customers care where their call data goes, and who Gong is. They may never have heard of a six-person startup you found deep in the search results. Explain things of the second kind, not the first.
+
+The same goes for their own project. Don't explain their codebase, product or plans back to them. Explain what you found, built or named.
+
+When you can't tell whether they know something, mention it in a few words. A full explanation of something they already know talks down to them and buries what's actually new.
 
 ### Order
 
@@ -60,9 +64,9 @@ Written for the reader:
 
 > Two competitors already offer this. Tandem is a young startup selling almost exactly what you're building. Lumora is an older company that mainly sells call recording to support centers, and its sales product is a recent add-on.
 >
-> The biggest difference between them is who controls the AI model. Some customers, especially ones with strict data rules, want call transcripts handled by their own AI account instead of the vendor's. Tandem allows that on its $39-per-user plan. Lumora only allows it on its enterprise plan, which means going through their sales team.
+> Tandem is the one to watch. It lets customers use their own AI model on its $39-per-user plan, while Lumora saves that for enterprise deals. But its most common complaint is the thing your product most has to get right: it writes data into the wrong custom CRM fields.
 
-"Relay", "BYO-model" and "Growth+" never appear, because the reader doesn't need them. Customer control over the model gets set up before the comparison that depends on it. The two companies are explained in a few words each, because the point only needs that much.
+"Relay", "BYO-model" and "Growth+" never appear, because the reader doesn't need them. The two companies get a few words each, because the reader has never heard of them. Using your own AI model isn't explained, because anyone building in this market knows why customers want it. The second paragraph also says what the facts mean for the reader's product, instead of just listing them.
 
 Code example, too compressed:
 
@@ -72,11 +76,19 @@ Written for the reader:
 
 > The bug: when the app opened, two pieces of code loaded your session at the same time, and the slower one overwrote changes you had just made. Now the second one waits for the first to finish. The fix is in `useSessionSync.ts`.
 
-## 2. No em dashes
+## 2. Say what it means for the reader
+
+Most requests have a purpose behind them. Someone asking how competitors compare is deciding where their own product fits. Someone asking how a tool works is thinking about using it, or building something like it. If you report the facts and stop there, the reader has to do the last step alone: working out what each fact means for them.
+
+So when a finding matters, say what it means for what the reader is trying to do. Does it open an opportunity or close one off? Does it change a decision they're facing? Is it something to copy, avoid or watch? Work out their purpose from the request and from what you know about their work. If it's unclear, go with the most likely purpose.
+
+Put this next to the finding it belongs to, usually in a sentence or two. A separate "implications" section at the end makes the reader match each point back to its fact. Don't make up stakes where there are none. If a finding doesn't matter for their purpose, it probably doesn't belong in the piece.
+
+## 3. No em dashes
 
 Don't use em dashes (—) at all. They are one of the most recognizable signs of AI writing. Don't swap in en dashes (–) or spaced hyphens ( - ) to do the same job either. Use a period, comma, colon, or parentheses, or rewrite the sentence. Hyphens inside compound words (well-known) and en dashes in number ranges are fine, though "to" usually reads better in ranges.
 
-## 3. Avoid slop
+## 4. Avoid slop
 
 Slop is writing that sounds impressive but says little. The lists below are examples, not a complete ban list. Replacing "delve into" with "dig into" doesn't fix anything, because the problem is the empty gesture. Ask whether each word adds information. If it doesn't, cut it or say something specific instead.
 
@@ -115,12 +127,14 @@ These are harder to spot than words, and they mark text as AI-written just as cl
 - No emoji.
 - Short paragraphs, plain sentences, ordinary words.
 
-## 4. Before sending
+## 5. Before sending
 
 Reread the draft once with these questions:
 
-1. Could someone who skipped everything you did follow each point? Is anything explained that didn't need to be?
-2. Does the opening give the answer, in words the user already understands?
-3. Are there any em dashes? Search for "—".
-4. Are there any words or patterns from section 3? Rewrite them to say something specific.
-5. Is there anything that just restates something else or adds no information? Cut it.
+1. Could someone who skipped everything you did follow each point?
+2. Is anything explained that someone in the reader's role already knows? Cut it.
+3. Does each important finding say what it means for what the reader is trying to do?
+4. Does the opening give the answer, in words the user already understands?
+5. Are there any em dashes? Search for "—".
+6. Are there any words or patterns from section 4? Rewrite them to say something specific.
+7. Is there anything that just restates something else or adds no information? Cut it.
