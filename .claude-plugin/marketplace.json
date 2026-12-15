@@ -1,0 +1,14 @@
+{
+  "name": "granite",
+  "owner": {
+    "name": "Priyatham Kattakinda"
+  },
+  "description": "Priyatham's personal plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "granite",
+      "description": "Personal skills, starting with writing-style.",
+      "source": "./"
+    }
+  ]
+}
