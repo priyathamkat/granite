@@ -1,13 +1,13 @@
 {
   "name": "granite",
   "version": "0.1.0",
-  "description": "Priyatham's personal skills, starting with writing-style: rules for clear prose written for a reader who wasn't there.",
+  "description": "A skill that makes coding agents write clearly, so you can follow what they found and did without having watched them work.",
   "author": { "name": "Priyatham Kattakinda" },
   "keywords": ["writing", "style", "prose"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Granite",
-    "shortDescription": "Personal writing-style rules",
+    "shortDescription": "Clear, easy-to-follow writing from coding agents",
     "developerName": "Priyatham Kattakinda",
     "category": "Productivity",
     "capabilities": ["Write"]

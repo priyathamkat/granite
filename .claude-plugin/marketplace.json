@@ -3,11 +3,11 @@
   "owner": {
     "name": "Priyatham Kattakinda"
   },
-  "description": "Priyatham's personal plugins for Claude Code.",
+  "description": "Skills for Claude Code and Codex.",
   "plugins": [
     {
       "name": "granite",
-      "description": "Personal skills, starting with writing-style.",
+      "description": "A skill that makes coding agents write clearly, so you can follow what they found and did without having watched them work.",
       "source": "./"
     }
   ]

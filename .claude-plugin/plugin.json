@@ -1,6 +1,6 @@
 {
   "name": "granite",
-  "description": "Priyatham's personal skills, starting with writing-style: rules for clear prose written for a reader who wasn't there.",
+  "description": "A skill that makes coding agents write clearly, so you can follow what they found and did without having watched them work.",
   "author": {
     "name": "Priyatham Kattakinda"
   },
