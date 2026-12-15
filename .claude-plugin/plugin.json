@@ -1,5 +1,6 @@
 {
   "name": "granite",
+  "version": "0.2.0",
   "description": "A skill that makes coding agents write clearly, so you can follow what they found and did without having watched them work.",
   "author": {
     "name": "Priyatham Kattakinda"
